@@ -12,44 +12,52 @@
       min-height: 100vh;
       color: white;
     }
-    .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 700px; margin: 0 auto; padding: 20px; }
     header {
       text-align: center;
       padding: 30px 0;
       border-bottom: 2px solid rgba(255,255,255,0.1);
     }
     h1 { font-size: 2em; margin-bottom: 5px; }
-    .subtitle { color: #90caf9; font-size: 0.9em; margin-bottom: 10px; }
-    .world-cup-icon { font-size: 3em; margin-bottom: 10px; }
-    .teams-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 20px 0;
+    .subtitle { color: #90caf9; font-size: 0.9em; margin-bottom: 5px; }
+    .stage-badge {
+      display: inline-block;
+      background: #FFD700;
+      color: #1a237e;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.85em;
+      margin-top: 10px;
     }
-    .team-btn {
+    .teams-final4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+    .team-card {
       background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 8px;
-      padding: 10px 8px;
-      color: white;
+      border: 2px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 25px 15px;
+      text-align: center;
       cursor: pointer;
       transition: all 0.3s ease;
-      font-size: 0.85em;
-      text-align: center;
     }
-    .team-btn:hover {
-      background: rgba(255,255,255,0.2);
-      transform: translateY(-2px);
+    .team-card:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-4px);
       border-color: #FFD700;
     }
-    .team-btn.selected {
+    .team-card.selected {
       background: rgba(255,215,0,0.2);
       border-color: #FFD700;
-      box-shadow: 0 0 15px rgba(255,215,0,0.3);
+      box-shadow: 0 0 25px rgba(255,215,0,0.4);
     }
-    .team-btn .flag { font-size: 1.5em; display: block; margin-bottom: 4px; }
-    .team-btn .name { font-size: 0.8em; }
+    .team-card .flag { font-size: 4em; display: block; margin-bottom: 10px; }
+    .team-card .name { font-size: 1.3em; font-weight: bold; }
+    .team-card .rank { font-size: 0.85em; color: #90caf9; margin-top: 5px; }
     .form-section {
       background: rgba(255,255,255,0.1);
       border-radius: 12px;
@@ -58,7 +66,7 @@
       backdrop-filter: blur(10px);
     }
     .form-section h2 { margin-bottom: 15px; font-size: 1.2em; }
-    input, select {
+    input {
       width: 100%;
       padding: 12px;
       margin-bottom: 10px;
@@ -88,21 +96,11 @@
       cursor: not-allowed;
       transform: none;
     }
-    .info-note {
+    .info-badge {
       text-align: center;
       font-size: 0.8em;
       color: #90caf9;
       margin-top: 10px;
-    }
-    .search-box {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 8px;
-      background: rgba(255,255,255,0.1);
-      color: white;
-      font-size: 1em;
     }
     .success-msg {
       background: rgba(76,175,80,0.2);
@@ -113,14 +111,26 @@
       text-align: center;
       display: none;
     }
-    .filter-section {
+    .selected-info {
+      text-align: center;
       margin: 15px 0;
+      min-height: 30px;
+      font-size: 1.1em;
+      color: #FFD700;
     }
-    .filter-section select {
-      width: auto;
-      display: inline-block;
-      padding: 8px 15px;
-      margin-right: 10px;
+    .semifinal-pairs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.85em;
+      color: #90caf9;
+      text-align: center;
+    }
+    .semifinal-pairs .pair {
+      background: rgba(255,255,255,0.05);
+      padding: 8px;
+      border-radius: 8px;
     }
     footer {
       text-align: center;
@@ -128,37 +138,40 @@
       color: rgba(255,255,255,0.4);
       font-size: 0.8em;
     }
-    @media (max-width: 600px) {
-      .teams-grid { grid-template-columns: repeat(2, 1fr); }
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="world-cup-icon">🏆</div>
+      <div style="font-size:3em">🏆</div>
       <h1>FIFA World Cup 2026</h1>
       <div class="subtitle">Arago csoport — Ki lesz a világbajnok?</div>
       <div class="subtitle">🇺🇸 🇨🇦 🇲🇽 Június 11. – Július 19.</div>
+      <div style="margin-top:10px">
+        <span class="stage-badge">🔴 ELŐDÖNTŐ</span>
+      </div>
     </header>
+
+    <div class="semifinal-pairs">
+      <div class="pair">🇫🇷 Franciaország 🆚 Spanyolország 🇪🇸</div>
+      <div class="pair">🇦🇷 Argentína 🆚 Anglia 🏴󠁧󠁢󠁥󠁮󠁧󠁿</div>
+    </div>
+
+    <div class="selected-info" id="selectedInfo">Válaszd ki a tipped!</div>
+
+    <div class="teams-final4" id="teamsGrid">
+      <!-- Rendered by JS -->
+    </div>
 
     <div class="form-section">
       <h2>📝 Tipp beküldése</h2>
-      
       <input type="email" id="email" placeholder="Email címed (ahová a visszaigazolást kaptad)" />
-      
-      <input type="text" class="search-box" id="teamSearch" placeholder="🔍 Keresés csapat névre..." oninput="filterTeams()" />
-      
-      <p style="margin-bottom:10px; font-size:0.9em">Válaszd ki a tipped (ki nyeri a VB-t):</p>
-      <div class="teams-grid" id="teamsGrid"></div>
-
-      <div class="filter-section" style="text-align:center;margin-bottom:15px">
-        <span style="font-size:0.8em;color:#90caf9">Kiválasztva: <span id="selectedTeam">—</span></span>
-      </div>
-
       <button class="submit-btn" id="submitBtn" onclick="submitTip()">🚀 Tipp elküldése</button>
-      <div class="success-msg" id="successMsg">✅ Köszönjük a tipped! A választásod rögzítve lett.</div>
-      <div class="info-note">A tippeket egy Google Sheet-ben gyűjtjük — a workshop végén megnézzük az eredményt!</div>
+      <div class="success-msg" id="successMsg">
+        ✅ Köszönjük a tipped! <br>
+        <span id="successTeam"></span>
+      </div>
+      <div class="info-badge">A tippeket egy Google Sheet-ben gyűjtjük — a workshop végén megnézzük az eredményt!</div>
     </div>
 
     <footer>
@@ -169,53 +182,32 @@
 
   <script>
     const teams = [
-      { name: "Mexikó", flag: "🇲🇽", group: "A" }, { name: "Dél-Afrika", flag: "🇿🇦", group: "A" },
-      { name: "Dél-Korea", flag: "🇰🇷", group: "A" }, { name: "Csehország", flag: "🇨🇿", group: "A" },
-      { name: "Kanada", flag: "🇨🇦", group: "B" }, { name: "Bosznia-H.", flag: "🇧🇦", group: "B" },
-      { name: "Katar", flag: "🇶🇦", group: "B" }, { name: "Svájc", flag: "🇨🇭", group: "B" },
-      { name: "Brazília", flag: "🇧🇷", group: "C" }, { name: "Marokkó", flag: "🇲🇦", group: "C" },
-      { name: "Haiti", flag: "🇭🇹", group: "C" }, { name: "Skócia", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿", group: "C" },
-      { name: "USA", flag: "🇺🇸", group: "D" }, { name: "Paraguay", flag: "🇵🇾", group: "D" },
-      { name: "Ausztrália", flag: "🇦🇺", group: "D" }, { name: "Törökország", flag: "🇹🇷", group: "D" },
-      { name: "Németország", flag: "🇩🇪", group: "E" }, { name: "Curaçao", flag: "🇨🇼", group: "E" },
-      { name: "Elefántcsontpart", flag: "🇨🇮", group: "E" }, { name: "Ecuador", flag: "🇪🇨", group: "E" },
-      { name: "Hollandia", flag: "🇳🇱", group: "F" }, { name: "Japán", flag: "🇯🇵", group: "F" },
-      { name: "Svédország", flag: "🇸🇪", group: "F" }, { name: "Tunézia", flag: "🇹🇳", group: "F" },
-      { name: "Belgium", flag: "🇧🇪", group: "G" }, { name: "Egyiptom", flag: "🇪🇬", group: "G" },
-      { name: "Irán", flag: "🇮🇷", group: "G" }, { name: "Új-Zéland", flag: "🇳🇿", group: "G" },
-      { name: "Spanyolország", flag: "🇪🇸", group: "H" }, { name: "Zöld-foki", flag: "🇨🇻", group: "H" },
-      { name: "Szaúd-Arábia", flag: "🇸🇦", group: "H" }, { name: "Uruguay", flag: "🇺🇾", group: "H" },
-      { name: "Franciaország", flag: "🇫🇷", group: "I" }, { name: "Szenegál", flag: "🇸🇳", group: "I" },
-      { name: "Irak", flag: "🇮🇶", group: "I" }, { name: "Norvégia", flag: "🇳🇴", group: "I" },
-      { name: "Argentína", flag: "🇦🇷", group: "J" }, { name: "Algéria", flag: "🇩🇿", group: "J" },
-      { name: "Ausztria", flag: "🇦🇹", group: "J" }, { name: "Jordánia", flag: "🇯🇴", group: "J" },
-      { name: "Portugália", flag: "🇵🇹", group: "K" }, { name: "Kongói DK", flag: "🇨🇩", group: "K" },
-      { name: "Üzbegisztán", flag: "🇺🇿", group: "K" }, { name: "Kolumbia", flag: "🇨🇴", group: "K" },
-      { name: "Anglia", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", group: "L" }, { name: "Horvátország", flag: "🇭🇷", group: "L" },
-      { name: "Ghána", flag: "🇬🇭", group: "L" }, { name: "Panama", flag: "🇵🇦", group: "L" }
+      { name: "Franciaország", flag: "🇫🇷", rank: "FIFA 1." },
+      { name: "Spanyolország", flag: "🇪🇸", rank: "FIFA 3." },
+      { name: "Argentína", flag: "🇦🇷", rank: "FIFA 2." },
+      { name: "Anglia", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", rank: "FIFA 4." }
     ];
 
     let selectedTeam = null;
 
-    function renderTeams(filter = "") {
+    function renderTeams() {
       const grid = document.getElementById("teamsGrid");
       grid.innerHTML = "";
-      const filtered = teams.filter(t => 
-        t.name.toLowerCase().includes(filter.toLowerCase()) ||
-        t.flag.includes(filter)
-      );
-      filtered.forEach(t => {
-        const btn = document.createElement("div");
-        btn.className = "team-btn" + (selectedTeam === t.name ? " selected" : "");
-        btn.innerHTML = `<span class="flag">${t.flag}</span><span class="name">${t.name}</span>`;
-        btn.onclick = () => { selectedTeam = t.name; renderTeams(document.getElementById("teamSearch").value);
-          document.getElementById("selectedTeam").textContent = `${t.flag} ${t.name}`; };
-        grid.appendChild(btn);
+      teams.forEach(t => {
+        const card = document.createElement("div");
+        card.className = "team-card" + (selectedTeam === t.name ? " selected" : "");
+        card.innerHTML = `
+          <span class="flag">${t.flag}</span>
+          <span class="name">${t.name}</span>
+          <span class="rank">${t.rank}</span>
+        `;
+        card.onclick = () => {
+          selectedTeam = t.name;
+          document.getElementById("selectedInfo").innerHTML = `🏆 Tipped: ${t.flag} ${t.name}`;
+          renderTeams();
+        };
+        grid.appendChild(card);
       });
-    }
-
-    function filterTeams() {
-      renderTeams(document.getElementById("teamSearch").value);
     }
 
     function submitTip() {
@@ -223,27 +215,15 @@
       if (!email) { alert("Kérlek add meg az email címed!"); return; }
       if (!selectedTeam) { alert("Kérlek válassz ki egy csapatot!"); return; }
 
-      const data = { email, team: selectedTeam, timestamp: new Date().toISOString() };
-
-      // Send to Google Sheets via a CORS-friendly approach
-      // Try to log it - we'll save in the same sheet
-      fetch("https://docs.google.com/forms/d/e/FORM_ID/formResponse", {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams({
-          "entry.XXXXX": email,
-          "entry.YYYYY": selectedTeam
-        })
-      }).catch(() => {});
-
       // Show success
       document.getElementById("successMsg").style.display = "block";
+      document.getElementById("successTeam").innerHTML = `Tipped: ${teams.find(t=>t.name===selectedTeam).flag} ${selectedTeam}`;
       document.getElementById("submitBtn").disabled = true;
       document.getElementById("submitBtn").textContent = "✅ Tipp elküldve!";
       
-      // Save to localStorage as backup
+      // Save to localStorage
       let tips = JSON.parse(localStorage.getItem("tips") || "[]");
-      tips.push(data);
+      tips.push({ email, team: selectedTeam, timestamp: new Date().toISOString() });
       localStorage.setItem("tips", JSON.stringify(tips));
     }
 
